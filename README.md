@@ -6,30 +6,30 @@ Perfect for hosting on GitHub Pages with complete client-side security and data 
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-### ⏱️ Dynamic Variable Extraction
+###  Dynamic Variable Extraction
 - **Live Regex Parsing:** As you type, the engine automatically extracts tokens wrapped in double curly braces (e.g., `{{variable_name}}`).
 - **Dynamic Form Generation:** Automatically populates custom form fields for each parsed variable, allowing you to fill out variables in real-time.
 
-### 👁️ Real-time Compiled Preview
+###  Real-time Compiled Preview
 - **Interactive Highlighter:** Provides a live-updating compiled output of your final prompt text.
 - **Visual Color-Coding:** Unfilled variables are highlighted in soft crimson (`{{variable}}`), while filled variables glow in cybernetic cyan, keeping you aware of compile readiness.
 
-### 📂 Client-Side Library Manager
+###  Client-Side Library Manager
 - **Autosave Engine:** Debounced local updates automatically save your templates as you type, complete with a dynamic save-state indicator.
 - **Local Persistence:** All templates, customized tags, and variable states are preserved inside browser `localStorage`.
 - **Search & Tag Filter:** Instantly filter your template deck by title or tags using the live search bar.
 - **Backup Suite:** Export your entire prompt collection as a structured JSON file or import backups instantly.
 
-### ⚡ Integrated AI Terminal Simulator
+###  Integrated AI Terminal Simulator
 - **Live Gemini API Integration:** Seamless client-side queries against `gemini-2.5-flash` or `gemini-2.5-pro` using your own API Key (stored securely in `localStorage`).
 - **Dual-Mode Simulator:** Don't have a Gemini API key yet? Toggle Simulation Mode on to run a high-fidelity mock reasoning stream with custom responses matching your prompt content.
 - **Custom System Instructions:** Supply a global persona or prompt guiding model behavior directly from the API Config Modal.
 
 ---
 
-## 🎨 Premium Visual Aesthetics
+##  Premium Visual Aesthetics
 - **Glassmorphism Design Tokens:** Transparent frosted card structures built using `backdrop-filter: blur()`, slate backgrounds, and fine accent borders.
 - **Ambient Lighting Glares:** Floating indigo and cyan radial glows set in the background to present a high-tech developer experience.
 - **Micro-Animations:** Fluid slide-in toasts, pulsing runtime status dots, and smooth list-hover transitions.
@@ -37,7 +37,7 @@ Perfect for hosting on GitHub Pages with complete client-side security and data 
 
 ---
 
-## 🚀 Quick Start & Local Execution
+##  Quick Start & Local Execution
 
 ### Run Locally
 PromptCraft has **zero dependencies**, compilation steps, or runtime package managers. It runs directly in the browser:
@@ -67,7 +67,7 @@ Because the application is completely static and front-end only, you can host it
 
 ---
 
-## 📂 File Architecture
+##  File Architecture
 ```text
 prompt-craft/
 ├── index.html   # Main semantic layout, icons, settings modal
@@ -78,7 +78,7 @@ prompt-craft/
 
 ---
 
-## 🛠️ Built With
+##  Built With
 - **HTML5** & **CSS3** (Custom Properties, Flexbox, Grid, Backdrops)
 - **Vanilla JavaScript** (ES6+, Fetch API, LocalStorage API, RegExp Engine)
 - **Google Fonts** (Outfit, Inter, Fira Code)
