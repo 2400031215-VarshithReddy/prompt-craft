@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptCraft // Premium AI Prompt Engineering IDE</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Liquid Background Blobs -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3C8 3 4 6 4 11C4 16 8 20 12 21C16 21 20 16 20 11C20 6 16 3 12 3Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 3V21" stroke="url(#logo-grad)" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M4 11C6.5 11 9 9.5 12 9.5C15 9.5 17.5 11 20 11" stroke="url(#logo-grad)" stroke-width="1.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#2e5c3e"/>
+                                <stop offset="1" stop-color="#c86c4c"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>PromptCraft<span class="version">v1.0</span></span>
+                </div>
+                <button id="new-btn" class="btn btn-primary btn-sm" title="New Template">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>New Prompt</span>
+                </button>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="sidebar-search">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Search templates...">
+                </div>
+            </div>
+
+            <!-- Template List -->
+            <div class="template-list-container">
+                <div class="list-title">Your Templates</div>
+                <ul id="template-list" class="template-list">
+                    <!-- Dynamic templates populated here -->
+                </ul>
+            </div>
+
+            <!-- Sidebar Footer Settings -->
+            <div class="sidebar-footer">
+                <button id="settings-toggle" class="btn btn-secondary btn-full">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>API & Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Header bar -->
+            <header class="workspace-header">
+                <div class="active-template-info">
+                    <input type="text" id="template-title" value="Untitled Prompt" placeholder="Enter template name...">
+                    <div class="template-metadata">
+                        <span id="saved-status" class="saved-status badge badge-success">Saved</span>
+                        <input type="text" id="template-tags" placeholder="Add tags (comma separated)...">
+                    </div>
+                </div>
+                <div class="workspace-actions">
+                    <button id="save-btn" class="btn btn-secondary" title="Force Save (Ctrl+S)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        <span>Save</span>
+                    </button>
+                    <button id="delete-btn" class="btn btn-danger" title="Delete Template">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    </button>
+                    <div class="divider"></div>
+                    <button id="export-btn" class="btn btn-secondary" title="Export as JSON">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Export</span>
+                    </button>
+                    <label for="import-file" class="btn btn-secondary btn-file-label" title="Import JSON">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Import</span>
+                    </label>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="workspace-grid">
+                <!-- Left Panel: Prompt Editor & Extracted Variables -->
+                <div class="panel-column">
+                    <!-- Prompt Template Card -->
+                    <div class="card card-editor flex-grow">
+                        <div class="card-header">
+                            <div class="mac-window-controls">
+                                <span class="dot dot-close"></span>
+                                <span class="dot dot-minimize"></span>
+                                <span class="dot dot-expand"></span>
+                            </div>
+                            <div class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>Prompt Template Editor</span>
+                            </div>
+                            <div class="tip-badge" title="Variables wrap in double curly braces: {{variable}}">
+                                Syntax: {{variable}}
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <textarea id="prompt-template" placeholder="Write your template prompt here. Use {{variable_name}} structure to define input parameters.
+
+Example:
+You are an expert {{role}}. Act as a personal tutor.
+Explain the topic of {{topic}} in a {{tone}} tone.
+Make sure the explanation is less than {{max_words}} words."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Variable Inputs Card -->
+                    <div class="card card-variables">
+                        <div class="card-header">
+                            <div class="mac-window-controls">
+                                <span class="dot dot-close"></span>
+                                <span class="dot dot-minimize"></span>
+                                <span class="dot dot-expand"></span>
+                            </div>
+                            <div class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="10" cy="13" r="2"></circle><circle cx="14" cy="17" r="2"></circle></svg>
+                                <span>Template Variables</span>
+                            </div>
+                            <span id="vars-count" class="badge">0 found</span>
+                        </div>
+                        <div class="card-body">
+                            <div id="no-variables-notice" class="empty-state">
+                                No variables detected. Add <code>{{variable_name}}</code> in the editor to generate inputs.
+                            </div>
+                            <form id="variable-form" class="variable-form">
+                                <!-- Dynamic inputs go here -->
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Live Preview & Executor -->
+                <div class="panel-column">
+                    <!-- Live Preview Card -->
+                    <div class="card card-preview">
+                        <div class="card-header">
+                            <div class="mac-window-controls">
+                                <span class="dot dot-close"></span>
+                                <span class="dot dot-minimize"></span>
+                                <span class="dot dot-expand"></span>
+                            </div>
+                            <div class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <span>Compiled Prompt Preview</span>
+                            </div>
+                            <button id="copy-btn" class="btn btn-secondary btn-sm" title="Copy Compiled Prompt">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="compiled-preview" class="compiled-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- AI Playground Executor Card -->
+                    <div class="card card-executor flex-grow">
+                        <div class="card-header">
+                            <div class="mac-window-controls">
+                                <span class="dot dot-close"></span>
+                                <span class="dot dot-minimize"></span>
+                                <span class="dot dot-expand"></span>
+                            </div>
+                            <div class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <span>AI Playground Terminal</span>
+                            </div>
+                            <div class="executor-header-actions">
+                                <button id="run-btn" class="btn btn-accent">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                    <span>Execute Prompt</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body dark-terminal">
+                            <!-- Output Window -->
+                            <div id="terminal-output" class="terminal-output empty">
+                                <div class="terminal-placeholder">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path><path d="M8 6h8"></path><path d="M8 10h8"></path><path d="M8 14h4"></path></svg>
+                                    <p>Select or write a prompt, supply template variables, and click <strong>Execute Prompt</strong>.</p>
+                                    <p class="secondary-text">Configure your API Key in the settings at the bottom left to use a live Gemini model. Otherwise, a highly realistic mock response will be simulated.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Execution Status Footer -->
+                        <div class="terminal-footer">
+                            <div id="run-status" class="run-status">
+                                <span class="status-indicator"></span>
+                                <span class="status-text">Idle</span>
+                            </div>
+                            <div id="run-meta" class="run-meta"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings & API Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Settings & API Configuration</h3>
+                <button id="modal-close" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label for="gemini-key">Gemini API Key</label>
+                    <div class="input-with-button">
+                        <input type="password" id="gemini-key" placeholder="AIzaSy...">
+                        <button id="toggle-key-visibility" class="btn btn-secondary btn-sm">Show</button>
+                    </div>
+                    <small class="help-text">Your API key is saved locally in your browser's <code>localStorage</code>. It is sent directly to Google's API servers and never leaves your computer.</small>
+                </div>
+                <div class="settings-group">
+                    <label for="gemini-model">Gemini Model Choice</label>
+                    <select id="gemini-model">
+                        <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Fast & lightweight)</option>
+                        <option value="gemini-2.5-pro">gemini-2.5-pro (High intelligence & reasoning)</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label for="system-instruction">Default System Instruction</label>
+                    <textarea id="system-instruction" placeholder="You are a helpful and concise AI prompt engineering assistant."></textarea>
+                    <small class="help-text">This default instruction guides the model's behavior during workspace runs.</small>
+                </div>
+                <div class="settings-group">
+                    <label for="mock-mode">Simulation Mode (No Key Required)</label>
+                    <div class="toggle-wrapper">
+                        <input type="checkbox" id="mock-mode" checked>
+                        <label for="mock-mode" class="toggle-label">
+                            <span class="toggle-inner"></span>
+                            <span class="toggle-switch"></span>
+                        </label>
+                        <span id="mock-status-text" class="toggle-description">Mock simulator active</span>
+                    </div>
+                    <small class="help-text">Simulate premium AI completions instantly without inputting an API key.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="settings-reset" class="btn btn-danger">Reset All Local Storage</button>
+                <button id="settings-save" class="btn btn-accent">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main JavaScript Code -->
+    <script src="app.js"></script>
+</body>
+</html>
